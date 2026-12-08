@@ -60,14 +60,52 @@ section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 
 <div class="step"><div class="num">02</div><h3>Send your material</h3><p>Share the reference file or photos through a safe, agreed contact method after confirmation.</p></div>
 <div class="step"><div class="num">03</div><h3>Confirm the order</h3><p>We confirm availability, price and delivery arrangements before starting.</p></div>
 </div></div></section>
-<section class="order" id="order"><div class="wrap"><div class="section-head"><h2>Place your order</h2><p>Ready to get started? Open our secure order form and share the details of your request. We will confirm the exact price and delivery time before accepting the order.</p></div>
-<div class="form" style="text-align:center"><p style="color:var(--muted);line-height:1.7">Click below to fill in the Handwriting Hub order form. You can add your requirements and optional reference file there.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYolu2ScOWWu_miLkuyDL4uj92TDZUFTbDnP3moEBDZGMg0w/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open Order Form →</a><p class="hint" style="margin-top:16px">Your form will open in a new tab. Do not enter passwords, bank details or other sensitive information.</p></div></div></section>
+<section class="order" id="order"><div class="wrap"><div class="section-head"><h2>Place your order</h2><p>Fill in the details of your request below. We will confirm the exact price and delivery time before accepting the order.</p></div>
+<form class="form" id="orderForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
+<div class="field"><label for="f-phone">WhatsApp / phone number *</label><input id="f-phone" name="phone" type="tel" required inputmode="tel" pattern="[0-9+\s\-]{10,15}" maxlength="15" autocomplete="tel" placeholder="e.g. 98765 43210"></div>
+<div class="field"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" maxlength="100" autocomplete="email"></div>
+<div class="field"><label for="f-service">Service *</label><select id="f-service" name="service" required><option value="">Choose a service</option><option>Notes Writing</option><option>Assignment Writing</option><option>Project Writing</option><option>Record Writing</option><option>Content Support</option><option>Basic Logo Design</option></select></div>
+<div class="field"><label for="f-pages">Number of pages</label><input id="f-pages" name="pages" type="number" min="1" max="1000" placeholder="e.g. 20"></div>
+<div class="field"><label for="f-deadline">Needed by</label><input id="f-deadline" name="deadline" type="date"></div>
+<div class="field full"><label for="f-details">Instructions *</label><textarea id="f-details" name="details" required maxlength="2000" placeholder="Subject / topic, ink colour, paper type, diagrams, any other instructions"></textarea><span class="hint">You can send reference files or photos on WhatsApp after we confirm your order.</span></div>
+</div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div class="notice">Do not enter passwords, bank details or other sensitive information in this form.</div>
+<button class="btn" type="submit" id="orderBtn" style="width:100%">Send Order Request →</button>
+<p class="hint" id="orderMsg" role="status" style="text-align:center;margin:14px 0 0;min-height:1.2em"></p>
+</form></div></section>
 </main>
 <footer><div class="wrap foot"><div><div class="brand"><span class="mark">✒</span> Handwriting Hub</div><p>Neat writing. Clear presentation. Simple ordering.</p></div><div class="small">Contact details will be added after a safe business contact method is arranged.<br>© <span id="year"></span> Handwriting Hub</div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+
+// Paste your Google Apps Script "Web app" URL between the quotes (ends with /exec).
+const ORDER_SHEET_URL = "";
+
+(function(){
+  const form=document.getElementById('orderForm'), btn=document.getElementById('orderBtn'), msg=document.getElementById('orderMsg');
+  const deadline=document.getElementById('f-deadline'); deadline.min=new Date().toISOString().slice(0,10);
+  function say(text,ok){msg.textContent=text;msg.style.color=ok?'#2e7d4f':'#b3261e';}
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(form.website.value) return;                       // spam bot filled the hidden field
+    if(!form.checkValidity()){form.reportValidity();say('Please fill in the required fields (*).',false);return;}
+    if(!ORDER_SHEET_URL){window.open('https://docs.google.com/forms/d/e/1FAIpQLSeYolu2ScOWWu_miLkuyDL4uj92TDZUFTbDnP3moEBDZGMg0w/viewform','_blank','noopener');say('Please complete your order in the Google Form that just opened.',true);return;}
+    btn.disabled=true;btn.textContent='Sending…';say('',true);
+    const data=new URLSearchParams(new FormData(form)); data.delete('website');
+    try{
+      await fetch(ORDER_SHEET_URL,{method:'POST',mode:'no-cors',body:data});
+      form.reset();
+      say('Thank you! Your order request has been sent. We will contact you on WhatsApp / phone to confirm.',true);
+    }catch(err){
+      say('Sorry, the order could not be sent. Please check your internet and try again.',false);
+    }finally{btn.disabled=false;btn.textContent='Send Order Request →';}
+  });
+})();
 
 </script>
 </body></html>
