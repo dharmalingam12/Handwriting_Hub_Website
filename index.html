@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Handwriting Hub — neat, clear handwriting services for projects, records, notes and assignments.">
+<title>Handwriting Hub | Neat Writing, Made Simple</title>
+<style>
+:root{--ink:#30264a;--muted:#716887;--purple:#7653b6;--purple2:#a58ad8;--pale:#f5f0ff;--line:#e8def8;--white:#fff;--shadow:0 18px 55px rgba(76,48,121,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #f0eafa}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.1rem}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#d9c9f6,#8e6bc9);display:grid;place-items:center;color:white;font-size:1.25rem}.links{display:flex;gap:22px;align-items:center;font-size:.92rem;color:var(--muted)}.links a:hover{color:var(--purple)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;background:var(--purple);color:#fff;font-weight:750;border:0;cursor:pointer;box-shadow:0 8px 20px #7653b633}.btn.light{background:#fff;color:var(--purple);box-shadow:none;border:1px solid var(--line)}.menu{display:none;background:none;border:0;font-size:1.5rem;color:var(--ink)}
+.hero{padding:76px 0 66px;background:radial-gradient(circle at 85% 20%,#e9defc 0,transparent 27%),linear-gradient(135deg,#faf7ff,#f2ebff)}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}.eyebrow{display:inline-block;padding:8px 13px;border-radius:99px;background:#fff;color:var(--purple);font-weight:750;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--purple)}.hero p{font-size:1.08rem;line-height:1.8;color:var(--muted);max-width:580px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-art{min-height:320px;border-radius:34px;background:linear-gradient(145deg,#d9c8f4,#f9f5ff 58%,#bda6e8);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}.paper{width:65%;height:75%;background:#fff;border-radius:12px;transform:rotate(-5deg);box-shadow:0 20px 40px #4b327022;padding:28px 25px}.paper .scribble{font-family:Georgia,serif;font-style:italic;color:#7653b6;font-size:clamp(1.15rem,3vw,2rem);line-height:1.5}.pen{position:absolute;right:17%;bottom:12%;font-size:3.2rem;transform:rotate(-28deg)}
+section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin:0 0 12px;letter-spacing:-.04em}.section-head p{color:var(--muted);line-height:1.7;margin:0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{padding:25px 21px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 8px 28px #4b32700a}.emoji{width:52px;height:52px;border-radius:16px;background:var(--pale);display:grid;place-items:center;font-size:1.55rem}.card h3{margin:17px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:.94rem;margin:0}.why{background:#fbf9ff}.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.why-panel{background:#eee6fb;border-radius:28px;padding:34px}.why-panel h3{font-size:1.6rem;margin-top:0}.check{display:flex;gap:12px;margin:17px 0;color:var(--muted);line-height:1.5}.check b{color:var(--purple)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{border:1px solid var(--line);border-radius:20px;padding:24px}.num{font-weight:900;color:var(--purple);font-size:1.4rem}.step h3{margin:10px 0}.step p{color:var(--muted);line-height:1.65;margin:0}.order{background:linear-gradient(135deg,#f7f2ff,#eee5fb)}.form{max-width:720px;margin:auto;background:#fff;border-radius:26px;padding:30px;box-shadow:var(--shadow)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:.9rem}input,select,textarea{font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}textarea{min-height:110px;resize:vertical}.hint{font-size:.82rem;color:var(--muted);line-height:1.5}.notice{background:#fff8e8;border:1px solid #f3dfad;border-radius:13px;padding:13px;color:#715b2c;font-size:.86rem;line-height:1.5;margin:10px 0 18px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.sample{min-height:190px;border-radius:20px;background:linear-gradient(145deg,#f2eaff,#fff);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:22px;color:var(--purple)}.sample strong{display:block;font-family:Georgia,serif;font-size:1.3rem;font-style:italic}.sample span{font-size:.82rem;color:var(--muted);margin-top:8px}footer{padding:35px 0;background:#30264a;color:#fff}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot p{color:#d5cbe6;font-size:.88rem;margin:6px 0}.small{font-size:.82rem;color:#d5cbe6}
+@media(max-width:800px){.hero-grid,.why-grid{grid-template-columns:1fr}.hero{padding-top:52px}.hero-art{min-height:260px}.cards{grid-template-columns:repeat(2,1fr)}.links{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}}
+@media(max-width:520px){section{padding:58px 0}.cards,.steps,.gallery,.form-grid{grid-template-columns:1fr}.form{padding:21px}.hero h1{font-size:2.8rem}.hero-art{min-height:230px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#home"><span class="mark">✒</span> Handwriting Hub</a>
+<div class="links" id="links"><a href="#services">Services</a><a href="#prices">Price List</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#order">Place an order</a></div>
+<a class="btn nav-cta" href="#order">Place an Order</a><button class="menu" id="menu" aria-label="Open menu">☰</button>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><span class="eyebrow">Neat writing • Made simple</span><h1>Your work,<br><span>beautifully</span> handwritten.</h1><p>Welcome to Handwriting Hub! We help make academic writing neat, clear and organised — from project work and records to notes and assignments.</p><div class="actions"><a class="btn" href="#order">Place Your Order →</a><a class="btn light" href="#services">Explore Services</a></div></div>
+<div class="hero-art" aria-label="Decorative handwritten paper illustration"><div class="paper"><div class="scribble">A little care<br>in every line...<br><br>Neat work.<br>Clear writing.</div></div><div class="pen">🖊️</div></div>
+</div></section>
+<section id="services"><div class="wrap"><div class="section-head"><h2>What we can help with</h2><p>Choose the writing support you need. Share your instructions clearly when placing an order.</p></div>
+<div class="cards">
+<div class="card"><div class="emoji">📘</div><h3>Project Writing</h3><p>Clean and organised handwritten project content.</p></div>
+<div class="card"><div class="emoji">📒</div><h3>Record Writing</h3><p>Neatly written practical records and academic work.</p></div>
+<div class="card"><div class="emoji">📝</div><h3>Notes Writing</h3><p>Clear notes copied from the material you provide.</p></div>
+<div class="card"><div class="emoji">📄</div><h3>Assignments</h3><p>Well-presented handwritten assignment pages.</p></div>
+<div class="card"><div class="emoji">🎨</div><h3>Logo Making</h3><p>Simple, custom logo designs for small projects and pages.</p></div>
+<div class="card"><div class="emoji">💡</div><h3>Content Support</h3><p>Topic research, outlines, summaries and proofreading support.</p></div>
+</div></div></section>
+
+<section id="prices" class="why"><div class="wrap">
+<div class="section-head"><h2>Simple, clear pricing</h2><p>Starting prices in Indian Rupees. The final price is confirmed with you before work begins.</p></div>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden">
+<thead><tr style="background:#eee6fb;text-align:left"><th style="padding:16px">Service</th><th style="padding:16px">Starting price</th><th style="padding:16px">Unit</th></tr></thead>
+<tbody>
+<tr><td style="padding:15px;border-top:1px solid var(--line)">Notes Writing</td><td style="padding:15px;border-top:1px solid var(--line)"><b>₹10</b></td><td style="padding:15px;border-top:1px solid var(--line)">Per page</td></tr>
+<tr><td style="padding:15px;border-top:1px solid var(--line)">Assignment Writing</td><td style="padding:15px;border-top:1px solid var(--line)"><b>₹12</b></td><td style="padding:15px;border-top:1px solid var(--line)">Per page</td></tr>
+<tr><td style="padding:15px;border-top:1px solid var(--line)">Project Writing</td><td style="padding:15px;border-top:1px solid var(--line)"><b>₹15</b></td><td style="padding:15px;border-top:1px solid var(--line)">Per page</td></tr>
+<tr><td style="padding:15px;border-top:1px solid var(--line)">Record Writing</td><td style="padding:15px;border-top:1px solid var(--line)"><b>₹15</b></td><td style="padding:15px;border-top:1px solid var(--line)">Per page</td></tr>
+<tr><td style="padding:15px;border-top:1px solid var(--line)">Content Support</td><td style="padding:15px;border-top:1px solid var(--line)"><b>₹49</b></td><td style="padding:15px;border-top:1px solid var(--line)">Per page / topic (depends on work)</td></tr>
+<tr><td style="padding:15px;border-top:1px solid var(--line)">Basic Logo Design</td><td style="padding:15px;border-top:1px solid var(--line)"><b>₹299</b></td><td style="padding:15px;border-top:1px solid var(--line)">Per logo</td></tr>
+</tbody></table></div>
+<p style="color:var(--muted);line-height:1.7;font-size:.9rem;margin-top:16px">Note: These are suggested introductory rates, not fixed quotes. Extra decoration, diagrams, urgent deadlines, long or complex content and revisions may change the price. We will confirm the total and delivery date before accepting an order. Content support means learning help such as research, outlines, summaries and proofreading—not submitting work dishonestly as someone else's.</p>
+</div></section>
+<section id="samples" class="why"><div class="wrap"><div class="section-head"><h2>Neatness in every page</h2><p>Sample-style previews. Replace these with your own real handwriting samples before sharing the website.</p></div>
+<div class="gallery"><div class="sample"><div><strong>Project Work</strong><span>Sample preview — add your photo</span></div></div><div class="sample"><div><strong>Class Notes</strong><span>Sample preview — add your photo</span></div></div><div class="sample"><div><strong>Record Writing</strong><span>Sample preview — add your photo</span></div></div></div></div></section>
+<section><div class="wrap why-grid"><div><div class="section-head" style="text-align:left;margin:0"><h2>Why choose Handwriting Hub?</h2><p>Simple, careful and customer-friendly handwriting support.</p></div><div class="check"><b>✓</b><span>Neat and easy-to-read handwriting</span></div><div class="check"><b>✓</b><span>Clear communication about requirements</span></div><div class="check"><b>✓</b><span>Price and delivery time confirmed before work begins</span></div><div class="check"><b>✓</b><span>Updates when the order is accepted</span></div></div><div class="why-panel"><h3>Your pages matter.</h3><p style="color:var(--muted);line-height:1.8">Tell us what you need, provide the content and instructions, and we’ll confirm whether the order can be completed and the agreed price and timeline.</p><a class="btn" href="#order">Start an Order</a></div></div></section>
+<section id="how"><div class="wrap"><div class="section-head"><h2>How to place an order</h2><p>Three simple steps to get started.</p></div><div class="steps">
+<div class="step"><div class="num">01</div><h3>Share details</h3><p>Choose a service and tell us the page count, deadline and writing instructions.</p></div>
+<div class="step"><div class="num">02</div><h3>Send your material</h3><p>Share the reference file or photos through a safe, agreed contact method after confirmation.</p></div>
+<div class="step"><div class="num">03</div><h3>Confirm the order</h3><p>We confirm availability, price and delivery arrangements before starting.</p></div>
+</div></div></section>
+<section class="order" id="order"><div class="wrap"><div class="section-head"><h2>Place your order</h2><p>Ready to get started? Open our secure order form and share the details of your request. We will confirm the exact price and delivery time before accepting the order.</p></div>
+<div class="form" style="text-align:center"><p style="color:var(--muted);line-height:1.7">Click below to fill in the Handwriting Hub order form. You can add your requirements and optional reference file there.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYolu2ScOWWu_miLkuyDL4uj92TDZUFTbDnP3moEBDZGMg0w/viewform?usp=preview" target="_blank" rel="noopener noreferrer">Open Order Form →</a><p class="hint" style="margin-top:16px">Your form will open in a new tab. Do not enter passwords, bank details or other sensitive information.</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><div class="brand"><span class="mark">✒</span> Handwriting Hub</div><p>Neat writing. Clear presentation. Simple ordering.</p></div><div class="small">Contact details will be added after a safe business contact method is arranged.<br>© <span id="year"></span> Handwriting Hub</div></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+
+</script>
+</body></html>
